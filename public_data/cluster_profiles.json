@@ -1,0 +1,34 @@
+{
+  "0": {
+    "comprehension": 68.55,
+    "attention": 61.5,
+    "focus": 65.86,
+    "retention": 68.83,
+    "engagement_time": 191.02,
+    "assessment_score": 61.01
+  },
+  "1": {
+    "comprehension": 71.31,
+    "attention": 65.45,
+    "focus": 62.78,
+    "retention": 66.49,
+    "engagement_time": 107.81,
+    "assessment_score": 59.55
+  },
+  "2": {
+    "comprehension": 71.78,
+    "attention": 63.83,
+    "focus": 58.06,
+    "retention": 63.99,
+    "engagement_time": 147.38,
+    "assessment_score": 59.25
+  },
+  "3": {
+    "comprehension": 69.19,
+    "attention": 64.29,
+    "focus": 62.42,
+    "retention": 61.83,
+    "engagement_time": 53.41,
+    "assessment_score": 54.99
+  }
+}
