@@ -33,14 +33,6 @@ export default function Home() {
   const [sortKey, setSortKey] = useState("name");
   const [sortAsc, setSortAsc] = useState(true);
   const [filters, setFilters] = useState({ search: "", cluster: "All" });
-  const [prediction, setPrediction] = useState({
-    comprehension: 50,
-    attention: 50,
-    focus: 50,
-    retention: 50,
-    engagement_time: 50,
-  });
-  const [predictedScore, setPredictedScore] = useState(0);
 
   useEffect(() => {
     async function fetchData() {
@@ -57,16 +49,6 @@ export default function Home() {
     }
     fetchData();
   }, []);
-
-  useEffect(() => {
-    if (Object.keys(featureImportances).length === 0) return;
-    // Simple linear prediction using feature importances as weights
-    const score = features.reduce(
-      (sum, f) => sum + (featureImportances[f] || 0.2) * prediction[f],
-      0
-    );
-    setPredictedScore(score.toFixed(2));
-  }, [prediction, featureImportances]);
 
   if (!students.length) return <p style={{ textAlign: "center" }}>Loading...</p>;
 
@@ -91,7 +73,7 @@ export default function Home() {
       <h1 style={{ textAlign: "center", color: "#2c3e50" }}>Student Performance Dashboard</h1>
 
       {/* Overview Stats */}
-      <div style={{ display: "flex", justifyContent: "space-around", flexWrap: "wrap", gap: "10px", margin: "20px 0" }}>
+      <div style={{ display: "flex", justifyContent: "space-around", margin: "20px 0" }}>
         <div style={{ background: "#f1f1f1", padding: "10px 20px", borderRadius: "8px" }}>
           <strong>Total Students:</strong> {students.length}
         </div>
@@ -103,9 +85,9 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Bar Chart */}
+      {/* Bar Chart: Average Skill Levels */}
       <h2>Average Skill Levels</h2>
-      <div style={{ maxWidth: "90%", margin: "auto" }}>
+      <div style={{ maxWidth: "800px", margin: "auto" }}>
         <Bar
           data={{
             labels: features,
@@ -121,9 +103,9 @@ export default function Home() {
         />
       </div>
 
-      {/* Scatter Plot */}
+      {/* Scatter Plot: Attention vs Assessment */}
       <h2>Attention vs Assessment Score by Cluster</h2>
-      <div style={{ maxWidth: "90%", margin: "auto" }}>
+      <div style={{ maxWidth: "800px", margin: "auto" }}>
         <Scatter
           data={{
             datasets: Object.keys(clusterProfiles).map((cl, i) => ({
@@ -172,26 +154,8 @@ export default function Home() {
         })}
       </div>
 
-      {/* ML Prediction Panel */}
-      <h2>Predict Assessment Score</h2>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "20px" }}>
-        {features.map((f) => (
-          <div key={f}>
-            <label>{f.charAt(0).toUpperCase() + f.slice(1)}: {prediction[f]}</label>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value={prediction[f]}
-              onChange={(e) => setPrediction({ ...prediction, [f]: parseInt(e.target.value) })}
-            />
-          </div>
-        ))}
-      </div>
-      <p><strong>Predicted Assessment Score:</strong> {predictedScore}</p>
-
-      {/* Student Table */}
-      <h2>Student Table</h2>
+      {/* Student Table with Filter and Sort */}
+      <h2 style={{ marginTop: "40px" }}>Student Table</h2>
       <div style={{ marginBottom: "10px" }}>
         <input
           type="text"
@@ -239,7 +203,9 @@ export default function Home() {
                 <td style={{ padding: "5px" }}>{s.name}</td>
                 <td style={{ padding: "5px" }}>{s.class}</td>
                 {features.map((f) => (
-                  <td key={f} style={{ padding: "5px" }}>{s[f]}</td>
+                  <td key={f} style={{ padding: "5px" }}>
+                    {s[f]}
+                  </td>
                 ))}
                 <td style={{ padding: "5px" }}>{s.assessment_score}</td>
                 <td style={{ padding: "5px" }}>{s.cluster}</td>
@@ -250,7 +216,7 @@ export default function Home() {
       </div>
 
       {/* Insights */}
-      <h2>Insights</h2>
+      <h2 style={{ marginTop: "30px" }}>Insights</h2>
       <ul>
         {Object.keys(clusterProfiles).map((cl) => (
           <li key={cl}>
